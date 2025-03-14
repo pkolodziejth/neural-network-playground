@@ -38,7 +38,7 @@ public record Agent : IAgent, IDisposable
     
     public void ProcessCycle(IWorld world)
     {
-        foreach (var neuron in Brain.OutputNeurons) neuron.Act(world);
+        foreach (var neuron in Brain.OutputNeurons) neuron.Act(world, this);
     }
 
     public void Dispose() => ServiceScope.Dispose();

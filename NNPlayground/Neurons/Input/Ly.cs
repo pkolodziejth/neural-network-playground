@@ -1,7 +1,9 @@
+using NNPlayground.Core;
+
 namespace NNPlayground.Neurons.Input;
 
-public class Ly : InputNeuronBase
+public class Ly(SimulationContext context) : InputNeuronBase
 {
-    public override double CalculateOutput(Type sinkNeuronType, double weight) => 
-        CalculateOutput((double)Agent.Position.Y / (SimulationContext.WorldSize - 1), weight);
+    public override double CalculateOutput(IAgent agent, double weight) => 
+        CalculateOutput((double)agent.Position.Y / (context.WorldSize - 1), weight);
 }   
