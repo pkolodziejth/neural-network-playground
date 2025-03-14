@@ -14,9 +14,7 @@ namespace NNPlayground.Neurons
             
             CycleGuard = true;
 
-            LatchedOutput = SourceConnections
-                .DefaultIfEmpty((this, weight))
-                .Sum(c => c.Source.CalculateOutput(this.GetType(), c.Weight));
+            LatchedOutput = SourceConnections.DefaultIfEmpty((this, weight)).Sum(c => c.Source.CalculateOutput(this.GetType(), c.Weight));
             LatchedOutput = Tanh(LatchedOutput * weight);
 
             CycleGuard = false;
