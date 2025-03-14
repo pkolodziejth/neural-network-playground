@@ -10,22 +10,15 @@
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Fixes">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Agent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Agent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/INeuron.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/INeuron.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/IOutputNeuron.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/IOutputNeuron.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/ISourceNeuron.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/ISourceNeuron.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Input/BDx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Input/BDx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Input/BDy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Input/BDy.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Input/Lx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Input/Lx.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Input/Ly.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Input/Ly.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/InputNeuronBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/InputNeuronBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/InternalNeuronBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/InternalNeuronBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/NeuronBase.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/NeuronFactory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/NeuronFactory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/IAgent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/IAgent.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVd.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVd.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVl.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVr.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVr.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVu.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/OutputNeuronBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/OutputNeuronBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Simulation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/SimulationContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/SimulationContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/World.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/World.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,7 +62,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    ".NET Project.NNPlayground.executor": "Run",
+    ".NET Project.NNPlayground.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
@@ -131,9 +124,17 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1741964593880</updated>
-      <workItem from="1741964594946" duration="2023000" />
+      <workItem from="1741964594946" duration="7067000" />
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Fixes">
+      <option name="closed" value="true" />
+      <created>1741968312940</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1741968312940</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -144,5 +145,24 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Fixes" />
     <option name="LAST_COMMIT_MESSAGE" value="Fixes" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/NNPlayground/World.cs</url>
+          <line>108</line>
+          <properties documentPath="$PROJECT_DIR$/NNPlayground/World.cs" containingFunctionPresentation="Method 'Move'">
+            <startOffsets>
+              <option value="3358" />
+            </startOffsets>
+            <endOffsets>
+              <option value="3359" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

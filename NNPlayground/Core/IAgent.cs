@@ -2,7 +2,9 @@ using System.Drawing;
 
 namespace NNPlayground.Core;
 
-public interface IAgent
+public interface IAgent : IGridObject
 {
     Point Position { get; set; }
+    bool HasCoffee { get; set; }
+    bool HasSocks { get; set; }
 }
