@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
 using NNPlayground.Neurons;
-using SixLabors.ImageSharp;
 
 namespace NNPlayground.Core;
 

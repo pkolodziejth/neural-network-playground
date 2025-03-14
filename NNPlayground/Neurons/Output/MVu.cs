@@ -2,17 +2,17 @@ using NNPlayground.Core;
 
 namespace NNPlayground.Neurons.Output;
 
-public class MVu(IAgent agent, SimulationContext context) : OutputNeuronBase
+public class MVu : OutputNeuronBase
 {
     public override void Act(IWorld world)
     {
-        if (!IsActive || world.Grid[agent.Position.X, agent.Position.Y] != (IAgent?)agent || agent.Position.Y >= context.WorldSize - 1 || world.Grid[agent.Position.X, agent.Position.Y + 1] != null)
+        if (!IsActive || world.Grid[Agent.Position.X, Agent.Position.Y] != (IAgent?)Agent || Agent.Position.Y >= SimulationContext.WorldSize - 1 || world.Grid[Agent.Position.X, Agent.Position.Y + 1] != null)
         {
             return;
         }
 
-        world.Grid[agent.Position.X, agent.Position.Y] = null;
-        world.Grid[agent.Position.X, agent.Position.Y + 1] = agent;
-        agent.Position = agent.Position with { Y = agent.Position.Y + 1 };
+        world.Grid[Agent.Position.X, Agent.Position.Y] = null;
+        world.Grid[Agent.Position.X, Agent.Position.Y + 1] = Agent;
+        Agent.Position = Agent.Position with { Y = Agent.Position.Y + 1 };
     }
 }

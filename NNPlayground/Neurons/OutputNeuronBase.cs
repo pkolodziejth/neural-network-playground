@@ -2,7 +2,7 @@ namespace NNPlayground.Neurons;
 
 using static Math;
 
-public abstract class OutputNeuronBase : IOutputNeuron
+public abstract class OutputNeuronBase : NeuronBase, IOutputNeuron
 {
     public ICollection<(ISourceNeuron Source, double Weight)> SourceConnections { get; set; } = [];
     public abstract void Act(IWorld world);
