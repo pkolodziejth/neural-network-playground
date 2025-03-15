@@ -5,7 +5,7 @@ using NNPlayground.Extensions;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-var context = new SimulationContext(WorldSize: 128, Population: 1000, GenomeSize: 8, Generations: 10, Cycles: 300, Zoom: 5);
+var context = new SimulationContext(WorldSize: 128, Population: 1000, GenomeSize: 8, Generations: 10, Cycles: 300, Socks: 50, Coffee: 50, Zoom: 5);
 builder.Services.RegisterServices(context);
 
 CancellationTokenSource cts = new();

@@ -15,14 +15,16 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
         // Prepare the world
         var world = new World(context.WorldSize)
         {
-            Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray()
+            Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray(),
+            Coffee = Enumerable.Range(0, context.Coffee).Select(_ => new Coffee()).ToArray(),
+            Socks = Enumerable.Range(0, context.Coffee).Select(_ => new Socks()).ToArray()
         };
 
         for (int g = 1; g <= context.Generations; g++)
         {
             Console.WriteLine($"Generation: {g}");
             
-            world.DistributeAgents();
+            world.DistributeObjects();
 
             Directory.CreateDirectory($"g{g}");
             

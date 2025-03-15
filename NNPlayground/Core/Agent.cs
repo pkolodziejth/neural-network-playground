@@ -8,6 +8,8 @@ public record Agent : IAgent, IDisposable
 {
     public Genome Genome { get; set; }
     public Point Position { get; set; } = new(-1,-1);
+    public bool HasCoffee { get; set; }
+    public bool HasSocks { get; set; }
 
     private IServiceScope ServiceScope { get; set; }
     private Brain Brain { get; set; } = new();
@@ -38,7 +40,7 @@ public record Agent : IAgent, IDisposable
     
     public void ProcessCycle(IWorld world)
     {
-        foreach (var neuron in Brain.OutputNeurons) neuron.Act(world);
+        foreach (var neuron in Brain.OutputNeurons) neuron.Act(world, this);
     }
 
     public void Dispose() => ServiceScope.Dispose();

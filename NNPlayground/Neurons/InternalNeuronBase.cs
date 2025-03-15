@@ -1,3 +1,4 @@
+using NNPlayground.Core;
 using static System.Math;
 
 namespace NNPlayground.Neurons
@@ -8,13 +9,13 @@ namespace NNPlayground.Neurons
         public ICollection<(ISourceNeuron Source, double Weight)> SourceConnections { get; set; } = [];
         private bool CycleGuard { get; set; }
         
-        public double CalculateOutput(Type sinkNeuronType, double weight)
+        public double CalculateOutput(IAgent agent, double weight)
         {
+            if (CycleGuard) return LatchedOutput;
+            
             CycleGuard = true;
 
-            LatchedOutput = SourceConnections
-                .DefaultIfEmpty((this, weight))
-                .Sum(c => this.GetType() == c.Source.GetType() ? LatchedOutput : c.Source.CalculateOutput(this.GetType(), c.Weight));
+            LatchedOutput = SourceConnections.DefaultIfEmpty((this, weight)).Sum(c => c.Source.CalculateOutput(agent, c.Weight));
             LatchedOutput = Tanh(LatchedOutput * weight);
 
             CycleGuard = false;
