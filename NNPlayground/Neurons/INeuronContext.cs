@@ -11,6 +11,6 @@ public interface INeuronContext
     public IImmutableDictionary<uint, Type> InternalNeurons { get; set; }
     public IImmutableDictionary<uint, Type> OutputNeurons { get; set; }
     public IImmutableDictionary<Type, double> RedCoefficients { get; set; }
-    public IImmutableDictionary<int, double> GreenCoefficients { get; set; }
+    public IImmutableDictionary<Type, double> GreenCoefficients { get; set; }
     public IImmutableDictionary<Type, double> BlueCoefficients { get; set; }
 }

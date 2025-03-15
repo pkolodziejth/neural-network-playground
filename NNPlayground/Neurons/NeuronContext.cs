@@ -18,7 +18,7 @@ public class NeuronContext : INeuronContext
     
     public IImmutableDictionary<Type, double> RedCoefficients { get; set; } 
     
-    public IImmutableDictionary<int, double> GreenCoefficients { get; set; } 
+    public IImmutableDictionary<Type, double> GreenCoefficients { get; set; } 
     
     public IImmutableDictionary<Type, double> BlueCoefficients { get; set; } 
 
@@ -32,10 +32,8 @@ public class NeuronContext : INeuronContext
         InternalNeuronsCount = (uint)InternalNeurons.Count;
         OutputNeuronsCount = (uint)OutputNeurons.Count;
 
-        int[] greens = [0, 1, 2, 3, 4, 5,6,7,8,9]; 
-        
         RedCoefficients = InputNeurons.ToImmutableDictionary(n => n.Value, n => (n.Key + 1.0d) / InputNeuronsCount);
-        GreenCoefficients = greens.ToImmutableDictionary(n => n, n => (n + 1.0d) / greens.Length);
+        GreenCoefficients = InternalNeurons.ToImmutableDictionary(n => n.Value, n => (n.Key + 1.0d) / InternalNeuronsCount);
         BlueCoefficients = OutputNeurons.ToImmutableDictionary(n => n.Value, n => (n.Key + 1.0d) / OutputNeuronsCount);
     }
 

@@ -37,14 +37,22 @@ public record Gene
             _ => throw new ArgumentOutOfRangeException()
         };
 
-        var raw = (value & 0xFFFF);
-        var r = sourceType == SourceType.Input ? context.RedCoefficients[SourceNeuronType] : 0;
-        var b = sinkType == SinkType.Output ? context.BlueCoefficients[SinkNeuronType] : 0;
+        (double r, double g, double b) sourceColor = sourceType switch
+        {
+            SourceType.Input => (context.RedCoefficients[SourceNeuronType], 0, 0),
+            SourceType.Internal => (0, context.GreenCoefficients[SourceNeuronType], 0)
+        };
+        
+        (double r, double g, double b) sinkColor = sinkType switch
+        {
+            SinkType.Internal => (0, context.GreenCoefficients[SinkNeuronType], 0),
+            SinkType.Output => (0, 0, context.BlueCoefficients[SinkNeuronType])
+        };
 
         Color = (
-            r,
-            (r + b) / 2,
-            b
+            (sourceColor.r),
+            (sourceColor.g + sinkColor.g) / 2,
+            (sinkColor.b)
         );
     }
     
