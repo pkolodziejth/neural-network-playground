@@ -19,5 +19,8 @@ public static class ServiceCollectionExtensions
         services.AddTransient<IGenomeFactory, GenomeFactory>();
         services.AddTransient<INeuronFactory, NeuronFactory>();
         services.AddSingleton<INeuronContext, NeuronContext>();
+
+        services.AddKeyedTransient<IWorldExclusionZones, DefaultExclusionZones>(ExclusionZones.Default);
+        services.AddKeyedTransient<IWorldExclusionZones, MiddleExclusionZones>(ExclusionZones.Middle);
     }
 }

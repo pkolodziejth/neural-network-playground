@@ -1,6 +1,6 @@
-using System.Drawing;
 using Microsoft.Extensions.DependencyInjection;
 using NNPlayground.Neurons;
+using SixLabors.ImageSharp;
 
 namespace NNPlayground.Core;
 
@@ -40,7 +40,7 @@ public record Agent : IAgent, IDisposable
     
     public void ProcessCycle(IWorld world)
     {
-        foreach (var neuron in Brain.OutputNeurons) neuron.Act(world, this);
+        foreach (var neuron in Brain.OutputNeurons) neuron.Activate(world, this);
     }
 
     public void Dispose() => ServiceScope.Dispose();

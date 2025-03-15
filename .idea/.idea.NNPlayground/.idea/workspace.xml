@@ -8,11 +8,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Work in progress">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Agent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Agent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/IAgent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/IAgent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/IOutputNeuron.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/IOutputNeuron.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVd.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVd.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVl.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVl.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVr.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVr.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVu.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/Output/MVu.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Neurons/OutputNeuronBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Neurons/OutputNeuronBase.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Simulation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/SimulationContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/SimulationContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/World.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/World.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,27 +34,32 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "piotrkolodziej"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;piotrkolodziej&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/piotrkolodziej/NNPlayground.git",
-    "accountId": "311cab60-f13c-483f-94a5-66a20be3fe2c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/piotrkolodziej/NNPlayground.git&quot;,
+    &quot;accountId&quot;: &quot;311cab60-f13c-483f-94a5-66a20be3fe2c&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/41efb8821245d1097e7a593356b9bd4e26a16282ac228833317de7645a9d81/HostingAbstractionsHostExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/621526284d3e4868b98948aff942206525763e57e194a27623b66c384466/ServiceProviderServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/74be176084e4dacbc4d79c592c99a3a3ad110742bffc3ba0af5540cfa7dc97/ActivatorUtilities.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b16476c5b0aba44ad2aa8277a04a8abc1cd131b331bfc262f6697d6caf646/Rectangle.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="2uJRGHs2JK4ylqJJs2grfuww1FN" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -64,7 +78,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "ssh.settings",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -118,7 +132,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1741964593880</updated>
-      <workItem from="1741964594946" duration="7680000" />
+      <workItem from="1741964594946" duration="7793000" />
+      <workItem from="1742030107042" duration="4481000" />
     </task>
     <task id="LOCAL-00003" summary="Fixes">
       <option name="closed" value="true" />
@@ -136,7 +151,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741977574046</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1741978072987</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1741978072987</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -148,5 +171,24 @@
     <MESSAGE value="Fixes" />
     <MESSAGE value="Work in progress" />
     <option name="LAST_COMMIT_MESSAGE" value="Work in progress" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/NNPlayground/Simulation.cs</url>
+          <line>43</line>
+          <properties documentPath="$PROJECT_DIR$/NNPlayground/Simulation.cs" containingFunctionPresentation="Method 'RunAsync'">
+            <startOffsets>
+              <option value="1654" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1741" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

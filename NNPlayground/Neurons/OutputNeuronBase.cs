@@ -8,13 +8,13 @@ public abstract class OutputNeuronBase : IOutputNeuron
 {
     public ICollection<(ISourceNeuron Source, double Weight)> SourceConnections { get; set; } = [];
 
-    protected abstract void ActEx(IWorld world, IAgent agent);
+    protected abstract void Fire(IWorld world, IAgent agent);
     
-    public void Act(IWorld world, IAgent agent)
+    public void Activate(IWorld world, IAgent agent)
     {
         if (IsActive(agent))
         {
-            ActEx(world, agent);
+            Fire(world, agent);
         }
     }
     
