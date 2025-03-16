@@ -1,4 +1,4 @@
-using NNPlayground.Neurons;
+using NNPlayground.Core.Neurons;
 
 namespace NNPlayground.Core;
 

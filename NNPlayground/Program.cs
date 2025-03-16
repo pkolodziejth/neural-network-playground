@@ -1,20 +1,22 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NNPlayground;
+using NNPlayground.Core;
 using NNPlayground.Extensions;
 
 var builder = Host.CreateApplicationBuilder(args);
 
 var context = new SimulationContext(
-    WorldSize: 128, 
-    Population: 1000, 
-    GenomeSize: 2, 
-    Generations: 100, 
-    Cycles: 300, 
-    Socks: 50, 
-    Coffee: 50, 
-    Zoom: 5, 
-    ExclusionZone: ExclusionZones.Middle);
+    WorldSize: 128,
+    Population: 1000,
+    GenomeSize: 8,
+    Generations: 1,
+    Cycles: 300,
+    Socks: 50,
+    Coffee: 50,
+    CoffeeCyclesLimit: 200,
+    Zoom: 5,
+    TerrainProvider: TerrainProviders.CenterBlockade);
 builder.Services.RegisterServices(context);
 
 CancellationTokenSource cts = new();

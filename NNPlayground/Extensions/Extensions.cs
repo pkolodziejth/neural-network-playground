@@ -1,7 +1,9 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using NNPlayground.Core;
-using NNPlayground.Neurons;
+using NNPlayground.Core.Environment;
+using NNPlayground.Core.Environment.Terrain;
+using NNPlayground.Core.Neurons;
 
 namespace NNPlayground.Extensions;
 
@@ -20,7 +22,7 @@ public static class ServiceCollectionExtensions
         services.AddTransient<INeuronFactory, NeuronFactory>();
         services.AddSingleton<INeuronContext, NeuronContext>();
 
-        services.AddKeyedTransient<IWorldExclusionZones, DefaultExclusionZones>(ExclusionZones.Default);
-        services.AddKeyedTransient<IWorldExclusionZones, MiddleExclusionZones>(ExclusionZones.Middle);
+        services.AddKeyedTransient<IWorldTerrainProvider, DefaultTerrainProvider>(TerrainProviders.Default);
+        services.AddKeyedTransient<IWorldTerrainProvider, CenterBlockadeTerrainProvider>(TerrainProviders.CenterBlockade);
     }
 }

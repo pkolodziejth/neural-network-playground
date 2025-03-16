@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using NNPlayground.Core.Objects;
 
 namespace NNPlayground.Core;
 

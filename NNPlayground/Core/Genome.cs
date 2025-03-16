@@ -18,17 +18,17 @@ public class Genome
             
             foreach (var color in colors)
             {
-                totalR += color.R;
-                totalG += color.G;
-                totalB += color.B;
+                totalR += color.R * 255;
+                totalG += color.G * 255;
+                totalB += color.B * 255;
             }
     
-            byte avgR = (byte)(Math.Pow(totalR / Genes.Length, 2.2) * 255);
-            byte avgG = (byte)(Math.Pow(totalG / Genes.Length, 2.2) * 255);
-            byte avgB = (byte)(Math.Pow(totalB / Genes.Length, 2.2) * 255);
+            byte avgR = (byte)(totalR / colors.Count());
+            byte avgG = (byte)(totalG / colors.Count());
+            byte avgB = (byte)(totalB / colors.Count());
             
             var avgColor = Color.FromRgb(avgR, avgG, avgB);
-            return ColorHelper.FindClosestColor(avgColor);
+            // return ColorHelper.FindClosestColor(avgColor);
             return avgColor;
         }
     }

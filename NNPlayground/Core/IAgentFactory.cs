@@ -1,3 +1,5 @@
+using NNPlayground.Core.Objects;
+
 namespace NNPlayground.Core;
 
 public interface IAgentFactory

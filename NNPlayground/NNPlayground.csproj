@@ -13,6 +13,12 @@
       <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.2" />
       <PackageReference Include="SixLabors.ImageSharp" Version="3.1.7" />
       <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.1.5" />
+      <PackageReference Include="Unity3D.UnityEngine" Version="2018.3.5.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Core\Environment\Abstract\" />
+      <Folder Include="Services\" />
     </ItemGroup>
 
 </Project>
