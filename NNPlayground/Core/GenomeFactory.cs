@@ -23,21 +23,9 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
             Genes = genes.ToArray()
         };
     }
-
-    // TODO: Add support for strategies
-    // TODO: Add support for random child size
+    
     public Genome CreateCrossoverGenome(Genome first, Genome second)
     {
-        // var random = new Random();
-        // var genomeSize = simulationContext.GenomeSize;
-        // int parentTake = random.Next(1, genomeSize - 1);
-        // int partnerTake = genomeSize - parentTake;
-        // var offspringGenes = first.Genes.Take(parentTake).Concat(second.Genes.Skip(parentTake).Take(partnerTake)).ToArray();
-        //
-        // var genome = new Genome { Genes = offspringGenes };
-        //
-        // return genome;
-        
         var random = new Random();
         var genomeSize = simulationContext.GenomeSize;
         Genome[] parentGenomes = [first, second];
@@ -47,7 +35,7 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
         for (int i = 0; offspringGenes.Count < simulationContext.GenomeSize; i++)
         {
             var randomParentIndex = random.Next(0, 1);
-            var randomParentGene = random.Next(0, simulationContext.GenomeSize - 1);
+            var randomParentGene = random.Next(0, simulationContext.GenomeSize);
 
             var gene = parentGenomes[randomParentIndex].Genes[randomParentGene];
             if (i > 15 || !offspringGenes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
@@ -56,6 +44,14 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
             }
         }
 
-        return new Genome { Genes = offspringGenes.ToArray() };
+        var result = offspringGenes.ToArray();
+        
+        if (random.Next(0, 100) <= int.Min(simulationContext.MutationChance, 100))
+        {
+            var randomGeneIndex = random.Next(0, simulationContext.GenomeSize);
+            result[randomGeneIndex] = new Gene(neuronContext);
+        }
+
+        return new Genome { Genes = result };
     }
 }

@@ -10,6 +10,7 @@ public record SimulationContext(
     int Coffee,
     int CoffeeCyclesLimit,
     int Zoom,
+    int MutationChance,
     TerrainProviders TerrainProvider)
 {
     public int CurrentCycle { get; set; }

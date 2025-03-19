@@ -10,12 +10,13 @@ var context = new SimulationContext(
     WorldSize: 128,
     Population: 1000,
     GenomeSize: 8,
-    Generations: 1,
+    Generations: 1000,
     Cycles: 300,
     Socks: 50,
-    Coffee: 50,
+    Coffee: 10000,
     CoffeeCyclesLimit: 200,
     Zoom: 5,
+    MutationChance: 1,
     TerrainProvider: TerrainProviders.CenterBlockade);
 builder.Services.RegisterServices(context);
 
