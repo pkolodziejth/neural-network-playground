@@ -46,7 +46,7 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
 
         var result = offspringGenes.ToArray();
         
-        if (random.Next(0, 100) <= int.Min(simulationContext.MutationChance, 100))
+        if (random.Next(0, 1000) < int.Min(simulationContext.MutationChance, 1000))
         {
             var randomGeneIndex = random.Next(0, simulationContext.GenomeSize);
             result[randomGeneIndex] = new Gene(neuronContext);

@@ -44,4 +44,9 @@ public class Genome
         sb.Append('}');
         return sb.ToString();
     }
+
+    public string ToGroupString()
+    {
+        return string.Join("|", Genes.Select(x => x.ToString()).Distinct().Order());
+    }
 }

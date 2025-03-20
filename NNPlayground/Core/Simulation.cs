@@ -21,9 +21,7 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
         var terrainProvider = provider.GetRequiredKeyedService<IWorldTerrainProvider>(context.TerrainProvider);
         var world = new World(SimulationContext: context, WorldBlock: worldBlock, Terrain: terrainProvider.GetWorldTerrain(worldBlock))
         {
-            Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray(),
-            Coffee = Enumerable.Range(0, context.Coffee).Select(_ => new Coffee()).ToArray(),
-            Socks = Enumerable.Range(0, context.Coffee).Select(_ => new Socks()).ToArray()
+            Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray()
         };
 
         for (int g = 1; g <= context.Generations; g++)
@@ -32,39 +30,52 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
 
             world.DistributeObjects();
 
-            Directory.CreateDirectory($"g{g}");
+            if(g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0) 
+                Directory.CreateDirectory($"g{g}");
 
             // run cycles
             for (int c = 1; c <= context.Cycles; c++)
             {
                 context.CurrentCycle = c;
 
-                foreach (var agent in world.Agents) agent.ProcessCycle(world);
+                foreach (var agent in world.Agents.OrderBy(_ => random.Next())) agent.ProcessCycle(world);
 
-                // Print
-                using var image = new Image<Rgba32>(context.WorldSize * context.Zoom, context.WorldSize * context.Zoom, Color.White);
-                foreach (var terrain in world.Terrain) image.Mutate(x => x.Fill(terrain.Color, new Rectangle(terrain.Boundary.X * context.Zoom, terrain.Boundary.Y * context.Zoom, terrain.Boundary.Width * context.Zoom, terrain.Boundary.Height * context.Zoom)));
-                foreach (var agent in world.Agents) image.Mutate(x => x.Fill(agent.Genome.Color, new Rectangle(agent.Position.x * context.Zoom, agent.Position.y * context.Zoom, context.Zoom, context.Zoom)));
-                await image.SaveAsPngAsync($"g{g}/cycle_{c}.png", cts.Token);
+                if (g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0)
+                {
+                    // Print
+                    using var image = new Image<Rgba32>(context.WorldSize * context.Zoom, context.WorldSize * context.Zoom, Color.White);
+                    foreach (var terrain in world.Terrain) image.Mutate(x => x.Fill(terrain.Color, new Rectangle(terrain.Boundary.X * context.Zoom, terrain.Boundary.Y * context.Zoom, terrain.Boundary.Width * context.Zoom, terrain.Boundary.Height * context.Zoom)));
+                    foreach (var agent in world.Agents) image.Mutate(x => x.Fill(agent.Genome.Color, new Rectangle(agent.Position.x * context.Zoom, agent.Position.y * context.Zoom, context.Zoom, context.Zoom)));
+                    await image.SaveAsPngAsync($"g{g}/cycle_{c}.png", cts.Token);
+                }
             }
-
-            // TODO: find the most popular genes
+            
             if (g == context.Generations)
             {
-                for (int index = 0; index < world.Agents.Length; index++)
+                var popularGroups = world.Agents.GroupBy(x => x.Genome.ToGroupString()).OrderByDescending(x => x.Count()).ToList();
+                
+                for (int i = 0; i < popularGroups.Count || i == 10; i++)
                 {
-                    Agent agent = world.Agents[index];
-                    await File.WriteAllTextAsync($"{index}.dot", agent.Genome.ToGraphString());
+                    Agent agent = popularGroups[i].First();
+                    await File.WriteAllTextAsync($"{i}.dot", agent.Genome.ToGraphString());
                 }
             }
 
             // select winners and reproduce
             List<Agent> newPopulation = [];
-            var winners = world.Agents.Where(agent => agent.Position.x > context.WorldSize / 2).ToArray();
+
+            var hotRegion = world.Terrain[0].Boundary;
+            var coldRegion = world.Terrain[1].Boundary;
+            
+            var winners = world.Agents.Where(agent =>
+                (hotRegion.Contains(new Point(agent.Position.x, agent.Position.y)) ) ||
+                (coldRegion.Contains(new Point(agent.Position.x, agent.Position.y))  )
+                ).ToArray();
+
             while (newPopulation.Count < context.Population)
             {
-                var p1 = random.Next(0, winners.Length - 1);
-                var p2 = random.Next(0, winners.Length - 1);
+                var p1 = random.Next(0, winners.Length);
+                var p2 = random.Next(0, winners.Length);
                 var child = agentFactory.CreateCrossoverAgent(winners[p1], winners[p2]);
                 newPopulation.Add(child);
             }

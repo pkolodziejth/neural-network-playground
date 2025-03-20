@@ -17,6 +17,4 @@ public record GridCell(RestrictionType Restrictions)
     public bool HasCoffee => Objects.Any(x => x is Coffee);
     public bool HasSocks => Objects.Any(x => x is Socks);
     public IAgent GetAgent() => Objects.First(x => x is IAgent) as IAgent ?? throw new ArgumentNullException();
-    public Coffee GetCoffee() => Objects.First(x => x is Coffee) as Coffee ?? throw new ArgumentNullException();
-    public Socks GetSocks() => Objects.First(x => x is Socks) as Socks ?? throw new ArgumentNullException();
 }

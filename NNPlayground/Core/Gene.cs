@@ -47,5 +47,5 @@ public record Gene
         );
     }
     
-    public override string ToString() => $"{SourceNeuronType.Name} -> {SinkNeuronType.Name}";
+    public override string ToString() => $"{SourceNeuronType.Name}{SinkNeuronType.Name}";
 }

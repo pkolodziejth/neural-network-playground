@@ -8,8 +8,6 @@ namespace NNPlayground.Core.Environment;
 public record World(SimulationContext SimulationContext, Rectangle WorldBlock, WorldTerrain[] Terrain) : IWorld
 {
     public required Agent[] Agents { get; set; }
-    public required Coffee[] Coffee { get; set; }
-    public required Socks[] Socks { get; set; }
     private GridCell[,] Grid { get; set; } = new GridCell[WorldBlock.Width, WorldBlock.Height];
     
     public void DistributeObjects()
@@ -31,20 +29,6 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
             var point = GetRandomAvailablePosition();
             agent.Position = point;
             Move(agent, point);
-        }
-
-        // Distribute coffee
-        foreach (var coffee in Coffee)
-        {
-            var point = GetRandomAvailablePosition();
-            Grid[point.x, point.y].AddObject(coffee);
-        }
-
-        // Distribute coffee
-        foreach (var socks in Socks)
-        {
-            var point = GetRandomAvailablePosition();
-            Grid[point.x, point.y].AddObject(socks);
         }
     }
 
@@ -75,25 +59,9 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
         var destination = Grid[dest.x, dest.y];
         
         if (destination.HasAgent) return false;
-
-        if (agent.HasCoffee && SimulationContext.CurrentCycle > SimulationContext.CoffeeCyclesLimit) return false;
-
+        
         source.RemoveObject(agent);
         destination.AddObject(agent);
-
-        if (destination.HasCoffee)
-        {
-            var coffee = destination.GetCoffee();
-            destination.RemoveObject(coffee);
-            agent.HasCoffee = true;
-        }
-
-        if (destination.HasSocks)
-        {
-            var socks = destination.GetSocks();
-            destination.RemoveObject(socks);
-            agent.HasCoffee = true;
-        }
 
         agent.Position = dest;
 

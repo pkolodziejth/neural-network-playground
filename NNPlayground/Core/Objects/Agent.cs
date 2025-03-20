@@ -1,17 +1,19 @@
 using Microsoft.Extensions.DependencyInjection;
 using NNPlayground.Core.Environment;
 using NNPlayground.Core.Neurons;
+using NNPlayground.Core.Neurons.Input;
 using UnityEngine;
+using Random = System.Random;
 
 namespace NNPlayground.Core.Objects;
 
 public record Agent : IAgent, IDisposable
 {
+    private readonly Random _random = new();
+    
     public Genome Genome { get; set; }
     public Vector2Int Position { get; set; }
     public Vector2Int Direction { get; set; }
-    public bool HasCoffee { get; set; }
-    public bool HasSocks { get; set; }
 
     private IServiceScope ServiceScope { get; set; }
     private Brain Brain { get; set; } = new();
@@ -42,7 +44,7 @@ public record Agent : IAgent, IDisposable
     
     public void ProcessCycle(IWorld world)
     {
-        foreach (var neuron in Brain.OutputNeurons) neuron.Activate(world, this);
+        foreach (var neuron in Brain.OutputNeurons.OrderBy(_ => _random.Next())) neuron.Activate(world, this);
     }
 
     public void Dispose() => ServiceScope.Dispose();

@@ -3,5 +3,6 @@ namespace NNPlayground.Core;
 public enum TerrainProviders
 {
     Default,
-    CenterBlockade
+    CenterBlockade,
+    TwoSides
 }
