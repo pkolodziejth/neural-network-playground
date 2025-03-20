@@ -9,10 +9,10 @@ var context = new SimulationContext(
     WorldSize: 128,
     Population: 4000,
     GenomeSize: 2,
-    Generations: 1,
+    Generations: 1000,
     Cycles: 300,
     Zoom: 5,
-    MutationChance: 0,
+    MutationChance: 10,
     TerrainProvider: TerrainProviders.TwoSides);
 builder.Services.RegisterServices(context);
 

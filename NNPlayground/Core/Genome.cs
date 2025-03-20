@@ -47,6 +47,6 @@ public class Genome
 
     public string ToGroupString()
     {
-        return string.Join("|", Genes.Select(x => x.ToString()).Distinct().Order());
+        return string.Join("|", Genes.Select(x => x.ToString().Replace(" -> ", "")).Distinct().Order());
     }
 }
