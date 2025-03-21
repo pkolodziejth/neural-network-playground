@@ -9,10 +9,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Work in progress">
+      <change afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground.sln.DotSettings.user" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground.sln.DotSettings.user" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/WorldMap.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/WorldMap.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -40,8 +41,6 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/41efb8821245d1097e7a593356b9bd4e26a16282ac228833317de7645a9d81/HostingAbstractionsHostExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/621526284d3e4868b98948aff942206525763e57e194a27623b66c384466/ServiceProviderServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/74be176084e4dacbc4d79c592c99a3a3ad110742bffc3ba0af5540cfa7dc97/ActivatorUtilities.cs" root0="FORCE_HIGHLIGHTING" />
@@ -65,7 +64,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     ".NET Project.ConsoleApp1.executor": "Run",
-    ".NET Project.NNPlayground.executor": "Run",
+    ".NET Project.NNPlayground.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
@@ -162,7 +161,8 @@
       <workItem from="1742030107042" duration="11168000" />
       <workItem from="1742117058395" duration="9319000" />
       <workItem from="1742388241620" duration="5707000" />
-      <workItem from="1742479417318" duration="16935000" />
+      <workItem from="1742479417318" duration="17281000" />
+      <workItem from="1742549336668" duration="806000" />
     </task>
     <task id="LOCAL-00003" summary="Fixes">
       <option name="closed" value="true" />
@@ -212,7 +212,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742494018285</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1742501537176</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1742501537176</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -248,19 +256,6 @@
           </properties>
           <option name="timeStamp" value="4" />
         </breakpoint>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/NNPlayground/Core/Simulation.cs</url>
-          <line>56</line>
-          <properties documentPath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" containingFunctionPresentation="Method 'RunAsync'">
-            <startOffsets>
-              <option value="2693" />
-            </startOffsets>
-            <endOffsets>
-              <option value="2749" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="7" />
-        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
