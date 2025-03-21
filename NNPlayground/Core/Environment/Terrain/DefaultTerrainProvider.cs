@@ -4,5 +4,5 @@ namespace NNPlayground.Core.Environment.Terrain;
 
 public class DefaultTerrainProvider : IWorldTerrainProvider
 {
-    public WorldTerrain[] GetWorldTerrain(Rectangle world) => [];
+    public WorldTerrain[] GetWorldTerrain() => [];
 }

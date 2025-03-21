@@ -1,19 +1,39 @@
 using System.Security.Cryptography;
+using NNPlayground.Core.Environment.Terrain;
+using NNPlayground.Core.Environment.Terrain.Factories;
 using NNPlayground.Core.Objects;
 using SixLabors.ImageSharp;
 using UnityEngine;
 
 namespace NNPlayground.Core.Environment;
 
-public record World(SimulationContext SimulationContext, Rectangle WorldBlock, WorldTerrain[] Terrain) : IWorld
+public record World : IWorld
 {
+    public SimulationContext SimulationContext { get; }
+    public Rectangle WorldBlock { get; }
+    public WorldTerrain[] Terrain { get; private set; }
+    
     public required Agent[] Agents { get; set; }
-    private GridCell[,] Grid { get; set; } = new GridCell[WorldBlock.Width, WorldBlock.Height];
+    
+    private GridCell[,] Grid { get; set; }
+ 
+    private readonly IWorldTerrainProvider _terrainProvider;
+
+    public World(SimulationContext simulationContext, Rectangle worldBlock, ITerrainProviderFactory terrainProviderFactory)
+    {
+        SimulationContext = simulationContext;
+        WorldBlock = worldBlock;
+        Grid = new GridCell[WorldBlock.Width, WorldBlock.Height];
+        
+        _terrainProvider = terrainProviderFactory.CreateTerrainProvider(this);
+    }
     
     public void DistributeObjects()
     {
         Grid = new GridCell[WorldBlock.Width, WorldBlock.Height];
 
+        Terrain = _terrainProvider.GetWorldTerrain();
+        
         for (int x = 0; x < WorldBlock.Width; x++)
         {
             for (int y = 0; y < WorldBlock.Height; y++)

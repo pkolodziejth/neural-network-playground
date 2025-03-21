@@ -2,6 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using NNPlayground.Core;
 using NNPlayground.Core.Environment;
 using NNPlayground.Core.Environment.Terrain;
+using NNPlayground.Core.Environment.Terrain.Factories;
+using NNPlayground.Core.Evolution.Crossover;
+using NNPlayground.Core.Evolution.Selection;
 using NNPlayground.Core.Objects;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Drawing.Processing;
@@ -10,7 +13,12 @@ using SixLabors.ImageSharp.Processing;
 
 namespace NNPlayground.Core;
 
-public sealed class Simulation(SimulationContext context, IAgentFactory agentFactory, IServiceProvider provider)
+public sealed class Simulation(
+    SimulationContext context,
+    IAgentFactory agentFactory,
+    ISelection selection,
+    ICrossover crossover,
+    ITerrainProviderFactory terrainFactory)
 {
     public async Task RunAsync(CancellationTokenSource cts)
     {
@@ -18,8 +26,7 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
 
         // Prepare the world
         var worldBlock = new Rectangle(0, 0, context.WorldSize, context.WorldSize);
-        var terrainProvider = provider.GetRequiredKeyedService<IWorldTerrainProvider>(context.TerrainProvider);
-        var world = new World(SimulationContext: context, WorldBlock: worldBlock, Terrain: terrainProvider.GetWorldTerrain(worldBlock))
+        var world = new World(context, worldBlock, terrainFactory)
         {
             Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray()
         };
@@ -63,20 +70,14 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
 
             // select winners and reproduce
             List<Agent> newPopulation = [];
-
-            var hotRegion = world.Terrain[0].Boundary;
-            var coldRegion = world.Terrain[1].Boundary;
             
-            var winners = world.Agents.Where(agent =>
-                (hotRegion.Contains(new Point(agent.Position.x, agent.Position.y)) ) ||
-                (coldRegion.Contains(new Point(agent.Position.x, agent.Position.y))  )
-                ).ToArray();
+            var winners = world.Agents.Where(a => selection.Select(world, a)).ToArray();
 
             while (newPopulation.Count < context.Population)
             {
                 var p1 = random.Next(0, winners.Length);
                 var p2 = random.Next(0, winners.Length);
-                var child = agentFactory.CreateCrossoverAgent(winners[p1], winners[p2]);
+                var child = crossover.Produce(winners[p1], winners[p2]);
                 newPopulation.Add(child);
             }
 

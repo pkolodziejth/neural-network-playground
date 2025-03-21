@@ -12,22 +12,23 @@ public class Genome
     {
         get
         {
-            double totalR = 0, totalG = 0, totalB = 0;
+            byte totalR = 0, totalG = 0, totalB = 0;
             
             var colors = Genes.Select(x => x.Color).ToArray();
+
+            totalR |= colors[0].R;
+            totalG |= colors[0].G;
+            totalB |= colors[0].B;
             
-            foreach (var color in colors)
-            {
-                totalR += color.R * 255;
-                totalG += color.G * 255;
-                totalB += color.B * 255;
-            }
-    
-            byte avgR = (byte)(totalR / colors.Count());
-            byte avgG = (byte)(totalG / colors.Count());
-            byte avgB = (byte)(totalB / colors.Count());
-            
-            var avgColor = Color.FromRgb(avgR, avgG, avgB);
+            totalR |= colors[^1].R;
+            totalG |= colors[^1].G;
+            totalB |= colors[^1].B;
+
+            // byte avgR = (byte)(totalR / colors.Count());
+            // byte avgG = (byte)(totalG / colors.Count());
+            // byte avgB = (byte)(totalB / colors.Count());
+            //
+            var avgColor = Color.FromRgb(totalR, totalG, totalB);
             // return ColorHelper.FindClosestColor(avgColor);
             return avgColor;
         }

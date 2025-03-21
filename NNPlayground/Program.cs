@@ -8,12 +8,12 @@ var builder = Host.CreateApplicationBuilder(args);
 var context = new SimulationContext(
     WorldSize: 128,
     Population: 4000,
-    GenomeSize: 2,
+    GenomeSize: 8,
     Generations: 1000,
     Cycles: 300,
     Zoom: 5,
-    MutationChance: 10,
-    TerrainProvider: TerrainProviders.TwoSides);
+    MutationChance: 10);
+
 builder.Services.RegisterServices(context);
 
 CancellationTokenSource cts = new();

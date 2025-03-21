@@ -7,8 +7,7 @@ public record SimulationContext(
     int Generations, 
     int Cycles,
     int Zoom,
-    int MutationChance,
-    TerrainProviders TerrainProvider)
+    int MutationChance)
 {
     public int CurrentCycle { get; set; }
 }
