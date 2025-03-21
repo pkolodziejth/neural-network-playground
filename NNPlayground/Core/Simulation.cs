@@ -33,6 +33,8 @@ public sealed class Simulation(
 
         for (int g = 1; g <= context.Generations; g++)
         {
+            context.CurrentGeneration = g;
+            
             Console.WriteLine($"Generation: {g}");
 
             world.DistributeObjects();

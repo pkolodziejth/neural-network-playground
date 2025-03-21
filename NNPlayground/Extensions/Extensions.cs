@@ -25,7 +25,7 @@ public static class ServiceCollectionExtensions
         services.AddTransient<INeuronFactory, NeuronFactory>();
         services.AddSingleton<INeuronContext, NeuronContext>();
 
-        services.AddSingleton<ITerrainProviderFactory, FourCornersTerrainProviderFactory>();
+        services.AddSingleton<ITerrainProviderFactory, DelayedBlockadeTerrainProviderFactory>();
 
         services.AddSingleton<ISelection, DefaultSelection>();
         services.AddSingleton<ICrossover, DefaultCrossover>();

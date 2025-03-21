@@ -9,5 +9,7 @@ public record SimulationContext(
     int Zoom,
     int MutationChance)
 {
+    public int CurrentGeneration { get; set; }
+
     public int CurrentCycle { get; set; }
 }
