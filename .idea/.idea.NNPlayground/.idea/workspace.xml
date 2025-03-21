@@ -9,11 +9,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Work in progress">
-      <change afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/WorldMap.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/WorldMap.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Extensions/Extensions.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,6 +45,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b16476c5b0aba44ad2aa8277a04a8abc1cd131b331bfc262f6697d6caf646/Rectangle.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/cc9a6c6b1ad3884bfaf124f091fb114a415a412bee37d8595146aff221857d/Double.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d37356fea9ed307068a31dc8ca3e5c5723187a9f164d0d76fc81bbf46f5/ThrowHelpers.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/GenomeFactory.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -61,21 +60,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.ConsoleApp1.executor": "Run",
-    ".NET Project.NNPlayground.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.ConsoleApp1.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Project.NNPlayground.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Project.NNPlayground">
     <configuration name="ConsoleApp1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -162,7 +161,8 @@
       <workItem from="1742117058395" duration="9319000" />
       <workItem from="1742388241620" duration="5707000" />
       <workItem from="1742479417318" duration="17281000" />
-      <workItem from="1742549336668" duration="806000" />
+      <workItem from="1742549336668" duration="5655000" />
+      <workItem from="1742557062691" duration="9829000" />
     </task>
     <task id="LOCAL-00003" summary="Fixes">
       <option name="closed" value="true" />
@@ -220,7 +220,23 @@
       <option name="project" value="LOCAL" />
       <updated>1742501537176</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1742550488945</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1742550488945</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1742562634251</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1742562634251</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

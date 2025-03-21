@@ -66,8 +66,8 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
 
             var r1 = world.Terrain[0].Boundary;
             var r2 = world.Terrain[1].Boundary;
-            var r3 = world.Terrain[0].Boundary;
-            var r4 = world.Terrain[1].Boundary;
+            var r3 = world.Terrain[2].Boundary;
+            var r4 = world.Terrain[3].Boundary;
             
             var winners = world.Agents.Where(agent =>
                 r1.Contains(new Point(agent.Position.x, agent.Position.y)) ||
