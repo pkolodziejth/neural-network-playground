@@ -15,7 +15,7 @@ public record World : IWorld
     
     public required Agent[] Agents { get; set; }
     
-    private GridCell[,] Grid { get; set; }
+    private GridCell[,] Grid { get; }
  
     private readonly IWorldTerrainProvider _terrainProvider;
 
@@ -30,8 +30,6 @@ public record World : IWorld
     
     public void DistributeObjects()
     {
-        Grid = new GridCell[WorldBlock.Width, WorldBlock.Height];
-
         Terrain = _terrainProvider.GetWorldTerrain();
         
         for (int x = 0; x < WorldBlock.Width; x++)

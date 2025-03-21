@@ -19,7 +19,17 @@ public abstract class OutputNeuronBase : IOutputNeuron
         }
     }
     
-    private double CalculateOutput(IAgent agent) => Tanh(SourceConnections.Sum(c => c.Source.CalculateOutput(agent, c.Weight)));
-    
+    private double CalculateOutput(IAgent agent)
+    {
+        double sum = 0;
+
+        foreach (var connection in SourceConnections)
+        {
+            sum += connection.Source.CalculateOutput(agent, connection.Weight);
+        }
+        
+        return Tanh(sum);
+    }
+
     private bool IsActive(IAgent agent) => CalculateOutput(agent) > 0;
 }

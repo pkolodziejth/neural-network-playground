@@ -9,14 +9,15 @@ namespace NNPlayground.Core.Objects;
 
 public record Agent : IAgent, IDisposable
 {
-    private readonly Random _random = new();
-    
     public Genome Genome { get; set; }
     public Vector2Int Position { get; set; }
     public Vector2Int Direction { get; set; }
 
     private IServiceScope ServiceScope { get; set; }
+    
     private Brain Brain { get; set; } = new();
+    
+    private readonly IOutputNeuron[] _shuffledOutputNeurons;
     
     public Agent(Genome genome, IServiceScope serviceScope)
     {
@@ -40,11 +41,16 @@ public record Agent : IAgent, IDisposable
                 Brain.OutputNeurons.Add(outputNeuron);
             }
         }
+        
+        _shuffledOutputNeurons = Brain.OutputNeurons.ToArray();
+        Random.Shared.Shuffle(_shuffledOutputNeurons);
     }
     
     public void ProcessCycle(IWorld world)
     {
-        foreach (var neuron in Brain.OutputNeurons.OrderBy(_ => _random.Next())) neuron.Activate(world, this);
+        Random.Shared.Shuffle(_shuffledOutputNeurons);
+        
+        foreach (var neuron in _shuffledOutputNeurons) neuron.Activate(world, this);
     }
 
     public void Dispose() => ServiceScope.Dispose();
