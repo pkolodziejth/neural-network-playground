@@ -12,10 +12,10 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
         while (genes.Count < simulationContext.GenomeSize)
         {
             var gene = new Gene(neuronContext);
-            if (!genes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
-            {
+            // if (!genes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
+            // {
                 genes.Add(gene);
-            }
+            // }
         }
         
         return new Genome
@@ -38,10 +38,10 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
             var randomParentGene = random.Next(0, simulationContext.GenomeSize);
 
             var gene = parentGenomes[randomParentIndex].Genes[randomParentGene];
-            if (i > 15 || !offspringGenes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
-            {
+            // if (i > 15 || !offspringGenes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
+            // {
                 offspringGenes.Add(gene);
-            }
+            // }
         }
 
         var result = offspringGenes.ToArray();
