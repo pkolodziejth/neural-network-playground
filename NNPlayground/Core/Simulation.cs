@@ -22,8 +22,6 @@ public sealed class Simulation(
 {
     public async Task RunAsync(CancellationTokenSource cts)
     {
-        Random random = new();
-
         // Prepare the world
         var worldBlock = new Rectangle(0, 0, context.WorldSize, context.WorldSize);
         var world = new World(context, worldBlock, terrainFactory)
@@ -42,12 +40,16 @@ public sealed class Simulation(
             if(g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0) 
                 Directory.CreateDirectory($"g{g}");
 
+            var shuffledAgents = world.Agents.ToArray();
+            
             // run cycles
             for (int c = 1; c <= context.Cycles; c++)
             {
                 context.CurrentCycle = c;
-
-                foreach (var agent in world.Agents.OrderBy(_ => random.Next())) agent.ProcessCycle(world);
+                
+                Random.Shared.Shuffle(shuffledAgents);
+                
+                foreach (var agent in shuffledAgents) agent.ProcessCycle(world);
 
                 if (g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0)
                 {
@@ -77,8 +79,8 @@ public sealed class Simulation(
 
             while (newPopulation.Count < context.Population)
             {
-                var p1 = random.Next(0, winners.Length);
-                var p2 = random.Next(0, winners.Length);
+                var p1 = Random.Shared.Next(0, winners.Length);
+                var p2 = Random.Shared.Next(0, winners.Length);
                 var child = crossover.Produce(winners[p1], winners[p2]);
                 newPopulation.Add(child);
             }

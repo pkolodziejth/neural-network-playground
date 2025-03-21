@@ -4,6 +4,6 @@ public class DelayedBlockadeTerrainProviderFactory : ITerrainProviderFactory
 {
     public IWorldTerrainProvider CreateTerrainProvider(World world)
     {
-        return new DelayedBlockadeTerrainProvider(world, 0);
+        return new DelayedBlockadeTerrainProvider(world, 3000);
     }
 }

@@ -6,7 +6,7 @@ public class DelayedBlockadeTerrainProvider : IWorldTerrainProvider
     
     private readonly int _threshold;
 
-    private readonly TwoSidesTerrainProvider _twoSidesTerrainProvider;
+    private readonly FourCornersTerrainProvider _twoSidesTerrainProvider;
     
     private readonly FourBlockadesTerrainProvider _blockadeProvider;
 
@@ -18,8 +18,8 @@ public class DelayedBlockadeTerrainProvider : IWorldTerrainProvider
     {
         _world = world;
         _threshold = threshold;
-        _twoSidesTerrainProvider = new TwoSidesTerrainProvider(world);
-        _blockadeProvider = new FourBlockadesTerrainProvider(world);
+        _twoSidesTerrainProvider = new (world);
+        _blockadeProvider = new (world);
 
         _terrain1 = _twoSidesTerrainProvider.GetWorldTerrain();
         _terrain2 = [.._terrain1, .._blockadeProvider.GetWorldTerrain()];

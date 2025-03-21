@@ -16,13 +16,12 @@ public class Genome
             
             var colors = Genes.Select(x => x.Color).ToArray();
 
-            totalR |= colors[0].R;
-            totalG |= colors[0].G;
-            totalB |= colors[0].B;
-            
-            totalR |= colors[^1].R;
-            totalG |= colors[^1].G;
-            totalB |= colors[^1].B;
+            foreach (var color in colors)
+            {
+                totalR = (byte)(~(color.R ^ totalR) & 0x000000FF);
+                totalG = (byte)(~(color.G ^ totalG) & 0x000000FF);
+                totalB = (byte)(~(color.B ^ totalB) & 0x000000FF);
+            }
             
             var avgColor = Color.FromRgb(totalR, totalG, totalB);
             // return ColorHelper.FindClosestColor(avgColor);

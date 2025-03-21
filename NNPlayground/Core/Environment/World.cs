@@ -68,11 +68,19 @@ public record World : IWorld
     
     public bool Move(IAgent agent, Vector2Int dest)
     {
-        if (!WorldBlock.Contains(dest.x, dest.y) || Terrain.Any(t => t.Boundary.Contains(new Point(dest.x, dest.y)) && t.Restriction == RestrictionType.Blocked))
+        if (!WorldBlock.Contains(dest.x, dest.y))
         {
             return false;
         }
 
+        foreach (var terrain in Terrain)
+        {
+            if (terrain.Boundary.Contains(new Point(dest.x, dest.y)) && terrain.Restriction == RestrictionType.Blocked)
+            {
+                return false;
+            }
+        }
+        
         var source = Grid[agent.Position.x, agent.Position.y];
         var destination = Grid[dest.x, dest.y];
         
