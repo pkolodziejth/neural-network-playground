@@ -9,11 +9,11 @@ var context = new SimulationContext(
     WorldSize: 128,
     Population: 4000,
     GenomeSize: 2,
-    Generations: 1000,
+    Generations: 1,
     Cycles: 300,
     Zoom: 5,
-    MutationChance: 10,
-    TerrainProvider: TerrainProviders.TwoSides);
+    MutationChance: 0,
+    TerrainProvider: TerrainProviders.FourCorners);
 builder.Services.RegisterServices(context);
 
 CancellationTokenSource cts = new();

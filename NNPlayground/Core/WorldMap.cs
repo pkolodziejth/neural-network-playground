@@ -4,5 +4,6 @@ public enum TerrainProviders
 {
     Default,
     CenterBlockade,
-    TwoSides
+    TwoSides,
+    FourCorners
 }

@@ -23,7 +23,7 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
         {
             Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray()
         };
-
+        
         for (int g = 1; g <= context.Generations; g++)
         {
             Console.WriteLine($"Generation: {g}");
@@ -64,12 +64,16 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
             // select winners and reproduce
             List<Agent> newPopulation = [];
 
-            var hotRegion = world.Terrain[0].Boundary;
-            var coldRegion = world.Terrain[1].Boundary;
+            var r1 = world.Terrain[0].Boundary;
+            var r2 = world.Terrain[1].Boundary;
+            var r3 = world.Terrain[0].Boundary;
+            var r4 = world.Terrain[1].Boundary;
             
             var winners = world.Agents.Where(agent =>
-                (hotRegion.Contains(new Point(agent.Position.x, agent.Position.y)) ) ||
-                (coldRegion.Contains(new Point(agent.Position.x, agent.Position.y))  )
+                r1.Contains(new Point(agent.Position.x, agent.Position.y)) ||
+                r2.Contains(new Point(agent.Position.x, agent.Position.y)) ||
+                r3.Contains(new Point(agent.Position.x, agent.Position.y)) ||
+                r4.Contains(new Point(agent.Position.x, agent.Position.y))
                 ).ToArray();
 
             while (newPopulation.Count < context.Population)

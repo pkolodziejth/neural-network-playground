@@ -25,5 +25,6 @@ public static class ServiceCollectionExtensions
         services.AddKeyedTransient<IWorldTerrainProvider, DefaultTerrainProvider>(TerrainProviders.Default);
         services.AddKeyedTransient<IWorldTerrainProvider, CenterBlockadeTerrainProvider>(TerrainProviders.CenterBlockade);
         services.AddKeyedTransient<IWorldTerrainProvider, TwoSidesTerrainProvider>(TerrainProviders.TwoSides);
+        services.AddKeyedTransient<IWorldTerrainProvider, FourCornersTerrainProvider>(TerrainProviders.FourCorners);
     }
 }
