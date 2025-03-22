@@ -49,8 +49,11 @@ public record Agent : IAgent, IDisposable
     public void ProcessCycle(IWorld world)
     {
         Random.Shared.Shuffle(_shuffledOutputNeurons);
+
+        Span<double?> outputs = stackalloc double?[5];
+        outputs.Fill(null);
         
-        foreach (var neuron in _shuffledOutputNeurons) neuron.Activate(world, this);
+        foreach (var neuron in _shuffledOutputNeurons) neuron.Activate(world, this, ref outputs);
     }
 
     public void Dispose() => ServiceScope.Dispose();
