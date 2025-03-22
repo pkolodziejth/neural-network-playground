@@ -3,9 +3,9 @@ using static NNPlayground.Utils.MathHelper;
 
 namespace NNPlayground.Core.Neurons;
 
-public abstract class InternalNeuronBase : IInternalNeuron
+public abstract class InternalNeuronBase(byte id) : IInternalNeuron
 {
-    public byte Id { get; protected set; }
+    public byte Id { get; } = id;
 
     public double LatchedOutput { get; set; }
 

@@ -2,9 +2,8 @@ namespace NNPlayground.Core.Neurons.Internal;
 
 public class N3 : InternalNeuronBase
 {
-    public N3()
+    public N3() : base(0b10000011)
     {
-        Id = 0b10000011;
         LatchedOutput = 0.17;
     }
 }

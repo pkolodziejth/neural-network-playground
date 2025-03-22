@@ -3,9 +3,9 @@ using static NNPlayground.Utils.MathHelper;
 
 namespace NNPlayground.Core.Neurons;
 
-public abstract class InputNeuronBase : IInputNeuron
+public abstract class InputNeuronBase(byte id) : IInputNeuron
 {
-    public byte Id { get; protected set; }
+    public byte Id { get; } = id;
     
     protected abstract double CalculateOutputInternal(IAgent agent);
 
