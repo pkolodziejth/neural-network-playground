@@ -4,7 +4,7 @@ namespace NNPlayground.Core.Environment.Terrain;
 
 public class FourCornersTerrainProvider(World world) : IWorldTerrainProvider
 {
-    private static int _ratio = 4;
+    private static int _ratio = 6;
     
     private readonly WorldTerrain[] _terrain =
     [
