@@ -3,17 +3,18 @@ using NNPlayground.Core.Objects;
 
 namespace NNPlayground.Core.Neurons.Input;
 
-public class Ly(SimulationContext context) : InputNeuronBase
+public class Ly : InputNeuronBase
 {
-    public override double CalculateOutput(IAgent agent, double weight, ref Span<double?> outputs)
-    {
-        ref double? result = ref outputs[3];
+    private readonly SimulationContext _context;
 
-        if (!result.HasValue)
-        {
-            result = (double)agent.Position.y / (context.WorldSize - 1);
-        }
-        
-        return CalculateOutput(result.Value, weight);
+    public Ly(SimulationContext context)
+    {
+        _context = context;
+        Id = 0b00000100;
     }
-}   
+    
+    protected override double CalculateOutputInternal(IAgent agent)
+    {
+        return (double)agent.Position.y / (_context.WorldSize - 1);
+    }
+}

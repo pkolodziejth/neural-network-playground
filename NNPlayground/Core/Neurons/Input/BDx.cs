@@ -3,17 +3,18 @@ using NNPlayground.Core.Objects;
 
 namespace NNPlayground.Core.Neurons.Input;
 
-public class BDx(SimulationContext context) : InputNeuronBase
+public class BDx : InputNeuronBase
 {
-    public override double CalculateOutput(IAgent agent, double weight, ref Span<double?> outputs)
-    {
-        ref double? result = ref outputs[0];
+    private readonly SimulationContext _context;
 
-        if (!result.HasValue)
-        {
-            result = 1 - Math.Abs(1 - 2 * agent.Position.x / (context.WorldSize - 1));
-        }
-        
-        return CalculateOutput(result.Value, weight);
+    public BDx(SimulationContext context)
+    {
+        _context = context;
+        Id = 0b00000001;
+    }
+    
+    protected override double CalculateOutputInternal(IAgent agent)
+    {
+        return 1 - Math.Abs(1 - 2 * agent.Position.x / (_context.WorldSize - 1));
     }
 }

@@ -50,8 +50,7 @@ public record Agent : IAgent, IDisposable
     {
         Random.Shared.Shuffle(_shuffledOutputNeurons);
 
-        Span<double?> outputs = stackalloc double?[5];
-        outputs.Fill(null);
+        Span<double?> outputs = stackalloc double?[byte.MaxValue];
         
         foreach (var neuron in _shuffledOutputNeurons) neuron.Activate(world, this, ref outputs);
     }

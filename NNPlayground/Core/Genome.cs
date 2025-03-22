@@ -1,5 +1,8 @@
 using System.Globalization;
 using System.Text;
+using NNPlayground.Core.Neurons.Input;
+using NNPlayground.Core.Neurons.Internal;
+using NNPlayground.Core.Neurons.Output;
 using SixLabors.ImageSharp;
 
 namespace NNPlayground.Core;
@@ -14,14 +17,13 @@ public class Genome
         {
             byte totalR = 0, totalG = 0, totalB = 0;
             
-            var colors = Genes.Select(x => x.Color).ToArray();
-
-            foreach (var color in colors)
-            {
-                totalR = (byte)(~(color.R ^ totalR) & 0x000000FF);
-                totalG = (byte)(~(color.G ^ totalG) & 0x000000FF);
-                totalB = (byte)(~(color.B ^ totalB) & 0x000000FF);
-            }
+            totalR |= Genes[0].Color.R;
+            totalG |= Genes[0].Color.G;
+            totalB |= Genes[0].Color.B;
+            
+            totalR |= Genes[^1].Color.R;
+            totalG |= Genes[^1].Color.G;
+            totalB |= Genes[^1].Color.B;
             
             var avgColor = Color.FromRgb(totalR, totalG, totalB);
             // return ColorHelper.FindClosestColor(avgColor);

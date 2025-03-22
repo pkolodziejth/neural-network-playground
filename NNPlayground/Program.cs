@@ -9,7 +9,7 @@ var context = new SimulationContext(
     WorldSize: 128,
     Population: 3000,
     GenomeSize: 128,
-    Generations: 10000,
+    Generations: 20000,
     Cycles: 300,
     Zoom: 5,
     MutationChance: 10);
