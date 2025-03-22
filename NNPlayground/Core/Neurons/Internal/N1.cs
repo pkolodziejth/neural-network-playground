@@ -2,5 +2,8 @@ namespace NNPlayground.Core.Neurons.Internal;
 
 public class N1 : InternalNeuronBase
 {
-    public override double LatchedOutput { get; set; } = 0.11;
+    public N1() : base(0b10000001)
+    {
+        LatchedOutput = 0.11;
+    }
 }

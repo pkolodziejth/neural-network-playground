@@ -1,10 +1,28 @@
 using NNPlayground.Core.Objects;
-using static System.Math;
+using static NNPlayground.Utils.MathHelper;
 
 namespace NNPlayground.Core.Neurons;
 
-public abstract class InputNeuronBase : IInputNeuron
+public abstract class InputNeuronBase(byte id) : IInputNeuron
 {
-    public abstract double CalculateOutput(IAgent agent, double weight);
-    protected double CalculateOutput(double input, double weight) => Tanh(input * weight);
+    public byte Id { get; } = id;
+    
+    protected abstract double CalculateOutputInternal(IAgent agent);
+
+    public double CalculateOutput(IAgent agent, double weight,  ref Span<double?> outputs)
+    {
+        ref var cached = ref outputs[Id];
+
+        if (cached is not null)
+        {
+            return cached.Value;
+        }
+        
+        double output = CalculateOutputInternal(agent);
+        output =  Tanh(output * weight);
+        
+        cached = output;
+        
+        return output;
+    }
 }

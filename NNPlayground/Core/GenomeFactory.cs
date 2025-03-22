@@ -28,16 +28,20 @@ public class GenomeFactory(SimulationContext simulationContext, INeuronContext n
     {
         var random = new Random();
         var genomeSize = simulationContext.GenomeSize;
-        Genome[] parentGenomes = [first, second];
 
         ICollection<Gene> offspringGenes = [];
 
         for (int i = 0; offspringGenes.Count < simulationContext.GenomeSize; i++)
         {
-            var randomParentIndex = random.Next(0, 1);
+            var randomParent = random.Next(0, 2) switch
+            {
+                0 => first,
+                1 => second,
+            };
+            
             var randomParentGene = random.Next(0, simulationContext.GenomeSize);
 
-            var gene = parentGenomes[randomParentIndex].Genes[randomParentGene];
+            var gene = randomParent.Genes[randomParentGene];
             // if (i > 15 || !offspringGenes.Any(g => g.SourceNeuronType == gene.SourceNeuronType && g.SinkNeuronType == gene.SinkNeuronType))
             // {
                 offspringGenes.Add(gene);

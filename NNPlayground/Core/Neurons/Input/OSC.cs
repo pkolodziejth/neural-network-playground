@@ -5,8 +5,10 @@ namespace NNPlayground.Core.Neurons.Input;
 /// <summary>
 /// Outputs oscillating probability
 /// </summary>
-public class OSC(SimulationContext context) : InputNeuronBase
+public class OSC(SimulationContext context) : InputNeuronBase(0b00000101)
 {
-    public override double CalculateOutput(IAgent agent, double weight) => 
-        Math.Cos(2 * Math.PI * context.CurrentCycle / context.Cycles);
+    protected override double CalculateOutputInternal(IAgent agent)
+    {
+        return Math.Cos(2 * Math.PI * context.CurrentCycle / context.Cycles);
+    }
 }

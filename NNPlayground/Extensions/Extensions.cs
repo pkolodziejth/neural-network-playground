@@ -3,6 +3,9 @@ using Microsoft.Extensions.DependencyInjection;
 using NNPlayground.Core;
 using NNPlayground.Core.Environment;
 using NNPlayground.Core.Environment.Terrain;
+using NNPlayground.Core.Environment.Terrain.Factories;
+using NNPlayground.Core.Evolution.Crossover;
+using NNPlayground.Core.Evolution.Selection;
 using NNPlayground.Core.Neurons;
 
 namespace NNPlayground.Extensions;
@@ -22,9 +25,9 @@ public static class ServiceCollectionExtensions
         services.AddTransient<INeuronFactory, NeuronFactory>();
         services.AddSingleton<INeuronContext, NeuronContext>();
 
-        services.AddKeyedTransient<IWorldTerrainProvider, DefaultTerrainProvider>(TerrainProviders.Default);
-        services.AddKeyedTransient<IWorldTerrainProvider, CenterBlockadeTerrainProvider>(TerrainProviders.CenterBlockade);
-        services.AddKeyedTransient<IWorldTerrainProvider, TwoSidesTerrainProvider>(TerrainProviders.TwoSides);
-        services.AddKeyedTransient<IWorldTerrainProvider, FourCornersTerrainProvider>(TerrainProviders.FourCorners);
+        services.AddSingleton<ITerrainProviderFactory, DelayedBlockadeTerrainProviderFactory>();
+
+        services.AddSingleton<ISelection, DefaultSelection>();
+        services.AddSingleton<ICrossover, DefaultCrossover>();
     }
 }

@@ -5,5 +5,5 @@ namespace NNPlayground.Core.Neurons;
 
 public interface IOutputNeuron : ISinkNeuron
 {
-    void Activate(IWorld world, IAgent agent);
+    void Activate(IWorld world, IAgent agent, ref Span<double?> outputs);
 }

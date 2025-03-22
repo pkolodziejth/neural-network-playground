@@ -2,19 +2,21 @@ using SixLabors.ImageSharp;
 
 namespace NNPlayground.Core.Environment.Terrain;
 
-public class TwoSidesTerrainProvider : IWorldTerrainProvider
+public class TwoSidesTerrainProvider(World world) : IWorldTerrainProvider
 {
-    public WorldTerrain[] GetWorldTerrain(Rectangle world) =>
+    private readonly WorldTerrain[] _terrain =
     [
         new(
-            new(0, 0, world.Width / 8, world.Height),
+            new(0, 0, world.WorldBlock.Width / 8, world.WorldBlock.Height),
             RestrictionType.None,
             Color.LightGreen
         ),
         new(
-            new(world.Width - world.Width / 8, 0, world.Width, world.Height),
+            new(world.WorldBlock.Width - world.WorldBlock.Width / 8, 0, world.WorldBlock.Width, world.WorldBlock.Height),
             RestrictionType.None,
             Color.LightGreen
         ),
     ];
+
+    public WorldTerrain[] GetWorldTerrain() => _terrain;
 }

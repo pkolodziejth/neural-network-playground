@@ -2,14 +2,16 @@ using SixLabors.ImageSharp;
 
 namespace NNPlayground.Core.Environment.Terrain;
 
-public class CenterBlockadeTerrainProvider : IWorldTerrainProvider
+public class CenterBlockadeTerrainProvider(World world) : IWorldTerrainProvider
 {
-    public WorldTerrain[] GetWorldTerrain(Rectangle world) =>
+    private readonly WorldTerrain[] _terrain =
     [
         new(
-            new(world.X + world.Width / 2 - 1, world.Y + world.Height / 4, 2, world.Height / 2),
+            new(world.WorldBlock.X + world.WorldBlock.Width / 2 - 1, world.WorldBlock.Y + world.WorldBlock.Height / 4, 2, world.WorldBlock.Height / 2),
             RestrictionType.Blocked,
             Color.DarkGray
         )
     ];
+    
+    public WorldTerrain[] GetWorldTerrain() => _terrain;
 }

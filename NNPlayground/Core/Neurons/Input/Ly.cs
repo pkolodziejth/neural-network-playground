@@ -2,8 +2,10 @@ using NNPlayground.Core.Objects;
 
 namespace NNPlayground.Core.Neurons.Input;
 
-public class Ly(SimulationContext context) : InputNeuronBase
+public class Ly(SimulationContext context) : InputNeuronBase(0b00000100)
 {
-    public override double CalculateOutput(IAgent agent, double weight) => 
-        CalculateOutput((double)agent.Position.y / (context.WorldSize - 1), weight);
-}   
+    protected override double CalculateOutputInternal(IAgent agent)
+    {
+        return (double)agent.Position.y / (context.WorldSize - 1);
+    }
+}
