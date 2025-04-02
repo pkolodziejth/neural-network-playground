@@ -1,33 +1,40 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using CommandLine;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using NNPlayground;
 using NNPlayground.Core;
 using NNPlayground.Extensions;
 
-var builder = Host.CreateApplicationBuilder(args);
+await Parser.Default
+    .ParseArguments<Options>(args)
+    .WithParsedAsync(async o =>
+    {
+        var builder = Host.CreateApplicationBuilder(args);
 
-var context = new SimulationContext(
-    WorldSize: 128,
-    Population: 3000,
-    GenomeSize: 128,
-    Generations: 20000,
-    Cycles: 300,
-    Zoom: 5,
-    MutationChance: 10);
+        var context = new SimulationContext(
+            WorldSize: o.WorldSize,
+            Population: o.Population,
+            GenomeSize: o.GenomeSize,
+            Generations: o.Generations,
+            Cycles: o.Cycles,
+            Zoom: o.Zoom,
+            MutationChance: o.MutationChance);
 
-builder.Services.RegisterServices(context);
+        builder.Services.RegisterServices(o, context);
 
-CancellationTokenSource cts = new();
+        CancellationTokenSource cts = new();
 
-using IHost host = builder.Build();
-var simulation = host.Services.GetRequiredService<Simulation>();
-await simulation.RunAsync(cts);
+        using IHost host = builder.Build();
+        var simulation = host.Services.GetRequiredService<Simulation>();
+        await simulation.RunAsync(cts);
 
-try
-{
-    await host.RunAsync(cts.Token);
-}
-catch (OperationCanceledException)
-{
-    Console.WriteLine("Application stopped gracefully.");
-}
+        try
+        {
+            await host.RunAsync(cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            Console.WriteLine("Application stopped gracefully.");
+        }
+    });
 

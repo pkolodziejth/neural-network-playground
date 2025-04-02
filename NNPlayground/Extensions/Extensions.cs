@@ -7,13 +7,31 @@ using NNPlayground.Core.Environment.Terrain.Factories;
 using NNPlayground.Core.Evolution.Crossover;
 using NNPlayground.Core.Evolution.Selection;
 using NNPlayground.Core.Neurons;
+using NNPlayground.Filesystem;
 
 namespace NNPlayground.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static void RegisterServices(this IServiceCollection services, SimulationContext simulationContext)
+    private static readonly Dictionary<string, Type> _fileStorageServices = new()
     {
+        ["null"] = typeof(NullFileStorage),
+        ["azure"] = typeof(AzureBlobFileStorage)
+    };
+    
+    private static readonly Dictionary<string, Type> _terrainProviderFactoryServices = new()
+    {
+        ["fc"] = typeof(FourCornersTerrainProviderFactory),
+        ["fb"] = typeof(FourBlockadesTerrainProviderFactory),
+        ["ts"] = typeof(TwoSidesTerrainProviderFactory),
+        ["cb"] = typeof(CornerBlockadesTerrainProviderFactory),
+        ["dt"] = typeof(DelayedBlockadeTerrainProviderFactory),
+    };
+    
+    public static void RegisterServices(this IServiceCollection services, Options options, SimulationContext simulationContext)
+    {
+        services.AddSingleton(options);
+        
         services.AddSingleton<SimulationContext>(_ => simulationContext);
         services.AddSingleton<Simulation>();
             
@@ -25,9 +43,17 @@ public static class ServiceCollectionExtensions
         services.AddTransient<INeuronFactory, NeuronFactory>();
         services.AddSingleton<INeuronContext, NeuronContext>();
 
-        services.AddSingleton<ITerrainProviderFactory, DelayedBlockadeTerrainProviderFactory>();
-
         services.AddSingleton<ISelection, DefaultSelection>();
         services.AddSingleton<ICrossover, DefaultCrossover>();
+
+        services.AddSingleton(typeof(IFileStorage), _fileStorageServices[options.FileStorage]);
+        
+        services.AddSingleton(typeof(ITerrainProviderFactory), _terrainProviderFactoryServices[options.TerrainProvider]);
+
+        if (_terrainProviderFactoryServices[options.TerrainProvider] == typeof(DelayedBlockadeTerrainProviderFactory))
+        {
+            services.AddKeyedSingleton(typeof(ITerrainProviderFactory),"df1",  _terrainProviderFactoryServices[options.DelayedProvider1!]);
+            services.AddKeyedSingleton(typeof(ITerrainProviderFactory),"df2", _terrainProviderFactoryServices[options.DelayedProvider2!]);
+        }
     }
 }

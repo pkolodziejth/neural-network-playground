@@ -6,23 +6,17 @@ public class DelayedBlockadeTerrainProvider : IWorldTerrainProvider
     
     private readonly int _threshold;
 
-    private readonly FourCornersTerrainProvider _twoSidesTerrainProvider;
-    
-    private readonly FourBlockadesTerrainProvider _blockadeProvider;
-
     private readonly WorldTerrain[] _terrain1;
     
     private readonly WorldTerrain[] _terrain2;
     
-    public DelayedBlockadeTerrainProvider(World world, int threshold)
+    public DelayedBlockadeTerrainProvider(World world, IWorldTerrainProvider provider1, IWorldTerrainProvider provider2, int threshold)
     {
         _world = world;
         _threshold = threshold;
-        _twoSidesTerrainProvider = new (world);
-        _blockadeProvider = new (world);
 
-        _terrain1 = _twoSidesTerrainProvider.GetWorldTerrain();
-        _terrain2 = [.._terrain1, .._blockadeProvider.GetWorldTerrain()];
+        _terrain1 = provider1.GetWorldTerrain();
+        _terrain2 = [.._terrain1, ..provider2.GetWorldTerrain()];
     }
 
     public WorldTerrain[] GetWorldTerrain() => _world.SimulationContext.CurrentGeneration switch
