@@ -15,7 +15,11 @@ public abstract class InternalNeuronBase : IInternalNeuron
             
         CycleGuard = true;
 
-        LatchedOutput = SourceConnections.DefaultIfEmpty((this, weight)).Sum(c => c.Source.CalculateOutput(agent, c.Weight));
+        if (SourceConnections.Count != 0)
+        {
+            LatchedOutput = SourceConnections.Sum(c => c.Source.CalculateOutput(agent, c.Weight));
+        }
+        
         LatchedOutput = Tanh(LatchedOutput * weight);
 
         CycleGuard = false;
