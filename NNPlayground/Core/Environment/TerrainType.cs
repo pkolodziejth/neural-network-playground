@@ -1,8 +1,8 @@
 namespace NNPlayground.Core.Environment;
 
 [Flags]
-public enum RestrictionType
+public enum TerrainType
 {
-    None = 1 << 0,
+    SweetSpot = 1 << 0,
     Blocked = 1 << 1
 }

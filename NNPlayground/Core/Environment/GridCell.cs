@@ -2,7 +2,7 @@ using NNPlayground.Core.Objects;
 
 namespace NNPlayground.Core.Environment;
 
-public record GridCell(RestrictionType Restrictions)
+public record GridCell(TerrainType Terrains)
 {
     private List<IGridObject> Objects { get; } = [];
     

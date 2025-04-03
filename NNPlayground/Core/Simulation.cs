@@ -64,17 +64,9 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
             // select winners and reproduce
             List<Agent> newPopulation = [];
 
-            var r1 = world.Terrain[0].Boundary;
-            var r2 = world.Terrain[1].Boundary;
-            var r3 = world.Terrain[2].Boundary;
-            var r4 = world.Terrain[3].Boundary;
-            
+            var areas = world.Terrain.Where(x => x.Terrain == TerrainType.SweetSpot).Select(x => x.Boundary).ToArray();
             var winners = world.Agents.Where(agent =>
-                r1.Contains(new Point(agent.Position.x, agent.Position.y)) ||
-                r2.Contains(new Point(agent.Position.x, agent.Position.y)) ||
-                r3.Contains(new Point(agent.Position.x, agent.Position.y)) ||
-                r4.Contains(new Point(agent.Position.x, agent.Position.y))
-                ).ToArray();
+                areas.Any(x => x.Contains(new Point(agent.Position.x, agent.Position.y)))).ToArray();
 
             while (newPopulation.Count < context.Population)
             {

@@ -10,7 +10,19 @@
   <component name="ChangeListManager">
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Work in progress">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/GridCell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/GridCell.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/RestrictionType.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/TerrainType.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/CenterBlockadeTerrainProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/CenterBlockadeTerrainProvider.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/DefaultTerrainProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/DefaultTerrainProvider.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/FourCornersTerrainProvider.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/TwoSidesTerrainProvider.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/Terrain/TwoSidesTerrainProvider.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/World.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/World.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/WorldTerrain.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/WorldTerrain.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/GenomeFactory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/GenomeFactory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Neurons/Input/BDx.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Neurons/Input/BDx.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Neurons/Input/BDy.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Neurons/Input/BDy.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
     </list>
@@ -45,7 +57,14 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/b16476c5b0aba44ad2aa8277a04a8abc1cd131b331bfc262f6697d6caf646/Rectangle.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/cc9a6c6b1ad3884bfaf124f091fb114a415a412bee37d8595146aff221857d/Double.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d37356fea9ed307068a31dc8ca3e5c5723187a9f164d0d76fc81bbf46f5/ThrowHelpers.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Environment/Terrain/DefaultTerrainProvider.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Gene.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Genome.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/GenomeFactory.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Neurons/Input/BDx.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Neurons/Input/BDy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Simulation.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Program.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -162,7 +181,12 @@
       <workItem from="1742388241620" duration="5707000" />
       <workItem from="1742479417318" duration="17281000" />
       <workItem from="1742549336668" duration="5655000" />
-      <workItem from="1742557062691" duration="9829000" />
+      <workItem from="1742557062691" duration="18172000" />
+      <workItem from="1742630210120" duration="12979000" />
+      <workItem from="1742829338522" duration="641000" />
+      <workItem from="1743415695011" duration="2708000" />
+      <workItem from="1743583674003" duration="1816000" />
+      <workItem from="1743665329021" duration="1868000" />
     </task>
     <task id="LOCAL-00003" summary="Fixes">
       <option name="closed" value="true" />
@@ -236,7 +260,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742562634251</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1742571407880</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1742571407880</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -259,6 +291,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <option name="LOCAL_CHANGES_DETAILS_PREVIEW_SHOWN" value="false" />
     <MESSAGE value="Fixes" />
     <MESSAGE value="Work in progress" />
     <option name="LAST_COMMIT_MESSAGE" value="Work in progress" />
@@ -272,6 +305,19 @@
           </properties>
           <option name="timeStamp" value="4" />
         </breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/NNPlayground/Core/Genome.cs</url>
+          <line>14</line>
+          <properties documentPath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" containingFunctionPresentation="Property 'Color'">
+            <startOffsets>
+              <option value="240" />
+            </startOffsets>
+            <endOffsets>
+              <option value="282" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>

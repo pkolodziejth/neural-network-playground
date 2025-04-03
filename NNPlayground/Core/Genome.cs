@@ -36,6 +36,7 @@ public class Genome
     public string ToGraphString()
     {
         var sb = new StringBuilder("digraph test {\n");
+        sb.Append($"label=\"{this.ToGenomeSequence()}\"\n");
         foreach (var gene in Genes)
         {
             sb.Append($"\t{gene} [weight={gene.Weight.ToString("F6", CultureInfo.InvariantCulture)}]\n");
@@ -43,6 +44,18 @@ public class Genome
 
         sb.Append('}');
         return sb.ToString();
+    }
+
+    public string ToGenomeSequence()
+    {
+        var b = new StringBuilder();
+        foreach (Gene gene in Genes)
+        {
+            b.Append(gene.Sequence);
+            b.Append(" ");
+        }
+
+        return b.ToString();
     }
 
     public string ToGroupString()
