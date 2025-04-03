@@ -8,12 +8,12 @@ public class TwoSidesTerrainProvider : IWorldTerrainProvider
     [
         new(
             new(0, 0, world.Width / 8, world.Height),
-            TerrainType.SweetSpot,
+            TerrainType.Reproduce,
             Color.LightGreen
         ),
         new(
             new(world.Width - world.Width / 8, 0, world.Width, world.Height),
-            TerrainType.SweetSpot,
+            TerrainType.Reproduce,
             Color.LightGreen
         ),
     ];

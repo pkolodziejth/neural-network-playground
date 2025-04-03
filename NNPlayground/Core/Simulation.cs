@@ -64,7 +64,7 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
             // select winners and reproduce
             List<Agent> newPopulation = [];
 
-            var areas = world.Terrain.Where(x => x.Terrain == TerrainType.SweetSpot).Select(x => x.Boundary).ToArray();
+            var areas = world.Terrain.Where(x => x.Terrain == TerrainType.Reproduce).Select(x => x.Boundary).ToArray();
             var winners = world.Agents.Where(agent =>
                 areas.Any(x => x.Contains(new Point(agent.Position.x, agent.Position.y)))).ToArray();
 

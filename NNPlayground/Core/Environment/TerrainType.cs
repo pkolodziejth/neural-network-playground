@@ -5,5 +5,5 @@ public enum TerrainType
 {
     None = 1 << 0,
     Blocked = 1 << 1,
-    SweetSpot = 1 << 2
+    Reproduce = 1 << 2
 }
