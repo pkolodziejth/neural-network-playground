@@ -18,7 +18,7 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
         {
             for (int y = 0; y < WorldBlock.Height; y++)
             {
-                var restrictions = Terrain.Where(t => t.Boundary.Contains(new Point(x, y))).Select(t => t.Terrain).DefaultIfEmpty(TerrainType.SweetSpot).Aggregate((r, a) => a | r);
+                var restrictions = Terrain.Where(t => t.Boundary.Contains(new Point(x, y))).Select(t => t.Terrain).DefaultIfEmpty(TerrainType.None).Aggregate((r, a) => a | r);
                 Grid[x, y] = new GridCell(restrictions);
             }
         }
@@ -50,7 +50,7 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
     
     public bool Move(IAgent agent, Vector2Int dest)
     {
-        if (!WorldBlock.Contains(dest.x, dest.y) || Terrain.Any(t => t.Boundary.Contains(new Point(dest.x, dest.y)) && t.Terrain == TerrainType.Blocked))
+        if (!WorldBlock.Contains(dest.x, dest.y))
         {
             return false;
         }
@@ -58,7 +58,7 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
         var source = Grid[agent.Position.x, agent.Position.y];
         var destination = Grid[dest.x, dest.y];
         
-        if (destination.HasAgent) return false;
+        if (destination.HasAgent || destination.Terrains == TerrainType.Blocked) return false;
         
         source.RemoveObject(agent);
         destination.AddObject(agent);
