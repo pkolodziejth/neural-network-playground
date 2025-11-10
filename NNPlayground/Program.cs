@@ -13,7 +13,7 @@ var context = new SimulationContext(
     Cycles: 300,
     Zoom: 5,
     MutationChance: 0,
-    TerrainProvider: TerrainProviders.Default);
+    TerrainProvider: TerrainProviders.FourCorners);
 builder.Services.RegisterServices(context);
 
 CancellationTokenSource cts = new();

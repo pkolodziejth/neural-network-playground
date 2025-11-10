@@ -9,15 +9,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="45083fad-9936-4df7-b0e1-d7a7fd41ec4d" name="Changes" comment="Work in progress">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/projectSettingsUpdater.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/projectSettingsUpdater.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/NNPlayground/readme.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NNPlayground/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/GridCell.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/GridCell.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Environment/World.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Environment/World.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Gene.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Genome.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Objects/Coffee.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Objects/Socks.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Core/Simulation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/NNPlayground/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/NNPlayground/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,10 +40,13 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d37356fea9ed307068a31dc8ca3e5c5723187a9f164d0d76fc81bbf46f5/ThrowHelpers.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Environment/GridCell.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Environment/GridCell.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Gene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Gene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Gene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Gene.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Objects/Coffee.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Simulation.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/pkolodziej/RiderProjects/NNPlayground/NNPlayground/Core/Simulation.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
@@ -189,7 +186,7 @@
       <workItem from="1762159834539" duration="60000" />
       <workItem from="1762160708535" duration="16859000" />
       <workItem from="1762765764073" duration="3051000" />
-      <workItem from="1762771787345" duration="153000" />
+      <workItem from="1762771787345" duration="1283000" />
     </task>
     <task id="LOCAL-00003" summary="Fixes">
       <option name="closed" value="true" />
@@ -311,7 +308,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743673152963</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Work in progress">
+      <option name="closed" value="true" />
+      <created>1762771965263</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1762771965263</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
