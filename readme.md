@@ -2,10 +2,9 @@
 
 > A C# simulation where simple genomes and tiny neural nets evolve useful behavior—no hand-coded strategies required.
 
-<video controls width="800" muted playsinline poster="cover.jpg">
-  <source src="demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<p align="center" width="100%">
+<video src="https://github.com/piotrkolodziej/NNPlayground/blob/5665ae8065a344b8775a4c7d150137031da169d4/demo.mp4" width="80%" controls></video>
+</p>
 
 ---
 
