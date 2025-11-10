@@ -19,21 +19,22 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
         // Prepare the world
         var worldBlock = new Rectangle(0, 0, context.WorldSize, context.WorldSize);
         var terrainProvider = provider.GetRequiredKeyedService<IWorldTerrainProvider>(context.TerrainProvider);
-        var world = new World(SimulationContext: context, WorldBlock: worldBlock, Terrain: terrainProvider.GetWorldTerrain(worldBlock))
+        var world = new World(WorldBlock: worldBlock, Terrain: terrainProvider.GetWorldTerrain(worldBlock))
         {
             Agents = Enumerable.Range(0, context.Population).Select(_ => agentFactory.CreateDefaultAgent()).ToArray()
         };
         
+        // Process generations
         for (int g = 1; g <= context.Generations; g++)
         {
             Console.WriteLine($"Generation: {g}");
 
-            world.DistributeObjects();
+            world.DistributeAgents();
 
-            if(g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0) 
+            if (g < 10 || (g % 10 == 0 && g < 100) || g % 100 == 0)
                 Directory.CreateDirectory($"g{g}");
 
-            // run cycles
+            // Process cycles
             for (int c = 1; c <= context.Cycles; c++)
             {
                 context.CurrentCycle = c;
@@ -45,7 +46,7 @@ public sealed class Simulation(SimulationContext context, IAgentFactory agentFac
                     // Print
                     using var image = new Image<Rgba32>(context.WorldSize * context.Zoom, context.WorldSize * context.Zoom, Color.White);
                     foreach (var terrain in world.Terrain) image.Mutate(x => x.Fill(terrain.Color, new Rectangle(terrain.Boundary.X * context.Zoom, terrain.Boundary.Y * context.Zoom, terrain.Boundary.Width * context.Zoom, terrain.Boundary.Height * context.Zoom)));
-                    foreach (var agent in world.Agents) image.Mutate(x => x.Fill(agent.Genome.Color, new Rectangle(agent.Position.x * context.Zoom, agent.Position.y * context.Zoom, context.Zoom, context.Zoom)));
+                    foreach (var agent in world.Agents) image.Mutate(x => x.Fill(Color.Black, new Rectangle(agent.Position.x * context.Zoom, agent.Position.y * context.Zoom, context.Zoom, context.Zoom)));
                     await image.SaveAsPngAsync($"g{g}/cycle_{c}.png", cts.Token);
                 }
             }

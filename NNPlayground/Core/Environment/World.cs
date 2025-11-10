@@ -5,12 +5,12 @@ using UnityEngine;
 
 namespace NNPlayground.Core.Environment;
 
-public record World(SimulationContext SimulationContext, Rectangle WorldBlock, WorldTerrain[] Terrain) : IWorld
+public record World(Rectangle WorldBlock, WorldTerrain[] Terrain) : IWorld
 {
     public required Agent[] Agents { get; set; }
     private GridCell[,] Grid { get; set; } = new GridCell[WorldBlock.Width, WorldBlock.Height];
-    
-    public void DistributeObjects()
+
+    public void DistributeAgents()
     {
         Grid = new GridCell[WorldBlock.Width, WorldBlock.Height];
 
@@ -18,11 +18,15 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
         {
             for (int y = 0; y < WorldBlock.Height; y++)
             {
-                var restrictions = Terrain.Where(t => t.Boundary.Contains(new Point(x, y))).Select(t => t.Terrain).DefaultIfEmpty(TerrainType.None).Aggregate((r, a) => a | r);
+                var restrictions = Terrain
+                    .Where(t => t.Boundary.Contains(new Point(x, y)))
+                    .Select(t => t.Terrain)
+                    .DefaultIfEmpty(TerrainType.None)
+                    .Aggregate((r, a) => a | r);
                 Grid[x, y] = new GridCell(restrictions);
             }
         }
-        
+
         // Distribute agents
         foreach (var agent in Agents)
         {
@@ -37,17 +41,17 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
         while (true)
         {
             (int x, int y) = (
-                RandomNumberGenerator.GetInt32(WorldBlock.Width), 
+                RandomNumberGenerator.GetInt32(WorldBlock.Width),
                 RandomNumberGenerator.GetInt32(WorldBlock.Height));
             if (
                 !Grid[x, y].HasAgent &&
-                Terrain.All(t => !t.Boundary.Contains(new Point(x,y)) || t.Terrain != TerrainType.Blocked))
+                Terrain.All(t => !t.Boundary.Contains(new Point(x, y)) || t.Terrain != TerrainType.Blocked))
             {
                 return new Vector2Int(x, y);
             }
         }
     }
-    
+
     public bool Move(IAgent agent, Vector2Int dest)
     {
         if (!WorldBlock.Contains(dest.x, dest.y))
@@ -57,9 +61,9 @@ public record World(SimulationContext SimulationContext, Rectangle WorldBlock, W
 
         var source = Grid[agent.Position.x, agent.Position.y];
         var destination = Grid[dest.x, dest.y];
-        
+
         if (destination.HasAgent || destination.Terrains == TerrainType.Blocked) return false;
-        
+
         source.RemoveObject(agent);
         destination.AddObject(agent);
 

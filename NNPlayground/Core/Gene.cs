@@ -8,10 +8,8 @@ public record Gene
     public Type SourceNeuronType { get; }
     public Type SinkNeuronType { get; }
     public double Weight { get; }
-
     public string Sequence { get; set; }
-
-    public (double R, double G, double B) Color { get; set; }
+    
     
     public Gene(INeuronContext context)
     {
@@ -37,15 +35,6 @@ public record Gene
             SinkType.Internal => context.InternalNeurons[sinkId % context.InternalNeuronsCount],
             _ => throw new ArgumentOutOfRangeException()
         };
-        
-        var r = sourceType == SourceType.Input ? context.RedCoefficients[SourceNeuronType] : 0;
-        var b = sinkType == SinkType.Output ? context.BlueCoefficients[SinkNeuronType] : 0;
-
-        Color = (
-            r,
-            (r + b) / 2,
-            b
-        );
     }
     
     public override string ToString() => $"{SourceNeuronType.Name} -> {SinkNeuronType.Name}";

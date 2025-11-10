@@ -14,7 +14,4 @@ public record GridCell(TerrainType Terrains)
 
     public void RemoveObject(IGridObject obj) => Objects.Remove(obj);
     public bool HasAgent => Objects.Any(x => x is IAgent);
-    public bool HasCoffee => Objects.Any(x => x is Coffee);
-    public bool HasSocks => Objects.Any(x => x is Socks);
-    public IAgent GetAgent() => Objects.First(x => x is IAgent) as IAgent ?? throw new ArgumentNullException();
 }
